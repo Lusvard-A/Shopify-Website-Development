@@ -1,1 +1,876 @@
+"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lusvard Arakelyan — Web &amp; Shopify Storefront Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f8fafc;
+  --tile:#ffffff;
+  --tile-hi:#f1f5f9;
+  --line:#e2e8f0;
+  --fg:#0f172a;
+  --mut:#475569;
+  --acc:#0f4c81;
+  --acc-soft:#eff6fc;
+  --r:8px;
+  --tr:all .25s ease;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{
+  margin:0;
+  font:15.5px/1.65 'Inter',system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--fg);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body.modal-open{overflow:hidden}
+h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;letter-spacing:-.025em;margin:0}
+a{color:var(--acc);text-decoration:none}
+img,video{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:auto;padding:0 1.5rem}
 
+/* NAV */
+nav{
+  position:sticky;top:0;z-index:40;
+  background:rgba(248,250,252,.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:1rem}
+.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.25rem;color:var(--fg);white-space:nowrap}
+.logo span{color:var(--acc)}
+.nl{display:flex;gap:1.6rem}
+.nl a{color:var(--mut);font-size:.88rem;font-weight:500;transition:var(--tr)}
+.nl a:hover{color:var(--fg)}
+.cta{
+  background:var(--acc);color:#fff;border-radius:var(--r);
+  padding:.55rem 1.15rem;font-weight:600;font-size:.86rem;transition:var(--tr);white-space:nowrap;
+}
+.cta:hover{background:#0b3961;color:#fff}
+@media(max-width:820px){.nl{display:none}}
+
+/* HERO */
+.hero{padding:3.25rem 0 3.75rem;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:2.5rem;align-items:center}
+.hero-card{
+  background:var(--tile);border:1px solid var(--line);border-radius:var(--r);
+  padding:2.4rem;box-shadow:0 4px 20px rgba(15,23,42,.04);
+}
+.hero-photo{
+  background:var(--tile);border:1px solid var(--line);border-radius:var(--r);
+  overflow:hidden;box-shadow:0 4px 20px rgba(15,23,42,.04);
+}
+.hero-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center top}
+@media(max-width:920px){
+  .hero-grid{grid-template-columns:1fr;gap:1.75rem}
+  .hero-photo{max-width:380px}
+}
+.badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--acc-soft);border:1px solid #c5d9ea;color:var(--acc);
+  padding:.32rem .8rem;border-radius:6px;font-size:.76rem;font-weight:600;
+  width:fit-content;margin-bottom:1.15rem;
+}
+.badge .dot{width:7px;height:7px;border-radius:50%;background:#16a34a}
+.hero-card h1{font-size:clamp(2.2rem,4vw,3.45rem);line-height:1.1;margin-bottom:1rem}
+.hero-card h1 span{color:var(--acc)}
+.hero-card p{color:var(--mut);max-width:58ch;margin:0 0 1.65rem;font-size:1rem}
+.hero-card p strong{color:var(--fg)}
+.btns{display:flex;gap:.75rem;flex-wrap:wrap}
+.btn{
+  background:var(--acc);color:#fff;padding:.76rem 1.35rem;border-radius:var(--r);
+  font-weight:600;font-size:.88rem;transition:var(--tr);display:inline-flex;
+  align-items:center;justify-content:center;gap:.45rem;border:1px solid transparent;cursor:pointer;
+  font-family:'Inter',sans-serif;
+}
+.btn:hover{background:#0b3961;transform:translateY(-1px)}
+.btn.ghost{background:var(--tile-hi);color:var(--fg);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--acc);color:var(--acc)}
+.btn.outline{background:var(--tile);color:var(--fg);border-color:var(--line)}
+.btn.outline:hover{border-color:var(--acc);color:var(--acc)}
+
+/* SECTIONS */
+section{padding:4.25rem 0}
+section.alt-band{background:var(--tile);border-block:1px solid var(--line)}
+.sh{margin-bottom:2rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1.25rem}
+.sh-copy{max-width:60ch}
+.sh h2{font-size:clamp(1.85rem,3.4vw,2.65rem);margin-bottom:.35rem}
+.sh p{color:var(--mut);margin:0;font-size:.96rem}
+
+/* TRACK SWITCHER BUTTONS */
+.track-switch{display:inline-flex;flex-wrap:wrap;gap:.5rem}
+.tbtn{
+  background:var(--tile);border:1px solid var(--line);color:var(--mut);
+  padding:.55rem 1.05rem;border-radius:6px;font:600 .86rem 'Inter',sans-serif;
+  cursor:pointer;transition:var(--tr);
+}
+.tbtn:hover{border-color:var(--acc);color:var(--fg)}
+.tbtn.active{background:var(--acc);color:#fff;border-color:var(--acc)}
+
+/* SIDE-BY-SIDE COMPARISON WHEN NO SINGLE TRACK IS LOCKED */
+.side-by-side{
+  display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start;
+}
+@media(max-width:960px){
+  .side-by-side{grid-template-columns:1fr}
+}
+
+.track-panel{
+  background:var(--tile);border:1px solid var(--line);border-radius:var(--r);
+  padding:1.75rem;box-shadow:0 4px 18px rgba(15,23,42,.04);
+}
+.side-by-side .track-panel{
+  background:var(--bg);
+}
+section.alt-band .side-by-side .track-panel{
+  background:var(--bg);
+}
+section:not(.alt-band) .side-by-side .track-panel{
+  background:var(--tile);
+}
+.track-head{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;
+  padding-bottom:1.1rem;margin-bottom:1.25rem;border-bottom:1px solid var(--line);
+}
+.track-tag{
+  display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:.08em;color:var(--acc);background:var(--acc-soft);
+  padding:.22rem .6rem;border-radius:4px;margin-bottom:.45rem;
+}
+.track-head h3{font-size:1.45rem;margin-bottom:.25rem}
+.track-head p{margin:0;color:var(--mut);font-size:.88rem}
+
+/* VALUE / WHAT EACH BRINGS CARDS */
+.mini-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.9rem}
+.mini-card{
+  background:var(--tile);border:1px solid var(--line);border-radius:var(--r);
+  padding:1.15rem 1.25rem;display:flex;flex-direction:column;gap:.4rem;
+}
+.side-by-side .mini-card{background:var(--tile)}
+.mini-card h4{font-family:'Inter',sans-serif;font-size:.98rem;font-weight:700;color:var(--fg)}
+.mini-card p{margin:0;font-size:.86rem;color:var(--mut)}
+.mini-card .outcome{
+  margin-top:auto;padding-top:.65rem;border-top:1px dashed var(--line);
+  font-size:.82rem;font-weight:600;color:var(--fg);
+}
+.mini-card .outcome span{color:var(--acc)}
+
+/* PORTFOLIO FILTERS & BROWSER CARDS */
+.filters{display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:1.25rem}
+.fbtn{
+  background:var(--tile);border:1px solid var(--line);color:var(--mut);
+  padding:.4rem .85rem;border-radius:6px;font:600 .8rem 'Inter',sans-serif;
+  cursor:pointer;transition:var(--tr);
+}
+.fbtn:hover{border-color:var(--acc);color:var(--fg)}
+.fbtn.active{background:var(--acc);color:#fff;border-color:var(--acc)}
+
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:1.1rem}
+.side-by-side .pgrid{grid-template-columns:repeat(auto-fill,minmax(235px,1fr))}
+.pcard{
+  background:var(--tile);border:1px solid var(--line);border-radius:var(--r);
+  overflow:hidden;cursor:pointer;transition:var(--tr);text-align:left;
+  color:var(--fg);padding:0;font:inherit;display:flex;flex-direction:column;
+}
+.pcard:hover{border-color:var(--acc);transform:translateY(-3px);box-shadow:0 12px 24px rgba(15,23,42,.08)}
+.browser-bar{
+  background:var(--tile-hi);padding:.48rem .75rem;display:flex;align-items:center;
+  gap:.35rem;border-bottom:1px solid var(--line);
+}
+.browser-bar i{width:7px;height:7px;border-radius:2px;background:#cbd5e1;display:block}
+.browser-bar span{margin-left:auto;font-size:.68rem;color:var(--mut);font-weight:600}
+.pthumb{height:165px;overflow:hidden;position:relative;background:var(--tile-hi)}
+.side-by-side .pthumb{height:145px}
+.pthumb img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .4s ease}
+.pcard:hover .pthumb img{transform:scale(1.04)}
+.pplay{
+  position:absolute;inset:0;display:grid;place-items:center;
+  background:rgba(15,23,42,.12);
+}
+.pplay span{
+  width:38px;height:38px;border-radius:6px;background:rgba(255,255,255,.95);
+  border:1px solid var(--line);display:grid;place-items:center;color:var(--fg);
+  font-size:.82rem;transition:var(--tr);
+}
+.pcard:hover .pplay span{background:var(--acc);color:#fff;border-color:var(--acc)}
+.pbody{padding:1.05rem 1.15rem;flex:1;display:flex;flex-direction:column}
+.pbody h4{font-family:'Space Grotesk',sans-serif;font-size:1.08rem;margin-bottom:.3rem}
+.pbody p{color:var(--mut);font-size:.84rem;margin:0;flex:1}
+.pmeta{
+  margin-top:.85rem;padding-top:.65rem;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;font-size:.75rem;color:var(--mut);
+}
+
+/* PRICING CARDS */
+.pr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.prc{
+  background:var(--tile);border:1px solid var(--line);border-radius:var(--r);
+  padding:1.45rem;display:flex;flex-direction:column;
+}
+.prc.hot{border-color:var(--acc);background:linear-gradient(180deg,var(--acc-soft) 0%,var(--tile) 100%)}
+.prc .lbl{
+  font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;
+  color:var(--acc);margin-bottom:.35rem;
+}
+.prc h4{font-family:'Space Grotesk',sans-serif;font-size:1.2rem;margin-bottom:.25rem}
+.prc .amt{font-family:'Space Grotesk',sans-serif;font-size:1.75rem;font-weight:700;margin:.2rem 0 .85rem;color:var(--fg)}
+.prc .amt small{font-family:'Inter',sans-serif;font-size:.8rem;font-weight:500;color:var(--mut)}
+.prc ul{list-style:none;padding:0;margin:0 0 1.15rem;display:flex;flex-direction:column;gap:.45rem;flex:1}
+.prc li{color:var(--mut);font-size:.85rem;padding-left:1.15rem;position:relative}
+.prc li::before{content:"→";position:absolute;left:0;color:var(--acc)}
+.prc .note{font-size:.78rem;color:var(--mut);margin-top:auto;padding-top:.65rem;border-top:1px solid var(--line)}
+
+/* FOOTER & CONTACT */
+footer{padding:3.5rem 0 2rem;border-top:1px solid var(--line)}
+.fbox{
+  background:var(--tile);border:1px solid var(--line);border-radius:var(--r);
+  padding:2.25rem;display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;
+}
+@media(max-width:840px){.fbox{grid-template-columns:1fr;padding:1.6rem}}
+.fbox h2{font-size:clamp(1.75rem,3.5vw,2.45rem);margin-bottom:.65rem}
+.fbox p{color:var(--mut);margin:0 0 1.4rem;font-size:.94rem}
+.flinks{display:flex;flex-direction:column;gap:.65rem}
+.flink{
+  display:flex;align-items:center;gap:.85rem;padding:.65rem .85rem;
+  background:var(--bg);border:1px solid var(--line);border-radius:var(--r);
+  color:var(--fg);font-weight:600;font-size:.9rem;transition:var(--tr);
+}
+.flink:hover{border-color:var(--acc);color:var(--acc);background:var(--tile-hi)}
+.flink .ic{
+  width:34px;height:34px;border-radius:6px;background:var(--tile);
+  border:1px solid var(--line);color:var(--acc);display:grid;place-items:center;flex:none;font-size:.85rem;
+}
+.flink small{display:block;color:var(--mut);font-weight:400;font-size:.76rem}
+.fbot{
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;
+  margin-top:1.75rem;color:var(--mut);font-size:.82rem;
+}
+
+/* MODAL & LIGHTBOX */
+.ov{
+  position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.75);
+  backdrop-filter:blur(6px);display:grid;place-items:center;padding:1rem;
+  opacity:0;pointer-events:none;transition:opacity .2s ease;
+}
+.ov.on{opacity:1;pointer-events:auto}
+.mod{
+  background:var(--tile);border:1px solid var(--line);border-radius:var(--r);
+  width:min(940px,100%);max-height:92vh;overflow:auto;position:relative;
+  box-shadow:0 24px 60px rgba(15,23,42,.25);
+}
+.mod video{width:100%;max-height:54vh;background:#0f172a}
+.mh{padding:1.35rem 1.6rem .5rem}
+.mh h3{font-size:1.55rem;margin:.2rem 0 .35rem}
+.mh p{color:var(--mut);margin:0;font-size:.92rem}
+.x{
+  position:absolute;top:.8rem;right:.8rem;width:36px;height:36px;border-radius:6px;
+  border:1px solid var(--line);background:var(--tile);color:var(--fg);
+  cursor:pointer;z-index:5;transition:var(--tr);font-size:1rem;
+}
+.x:hover{background:var(--acc);color:#fff;border-color:var(--acc)}
+.shots{padding:1rem 1.6rem 1.6rem}
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.7rem}
+.sg img{
+  width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;
+  border:1px solid var(--line);cursor:zoom-in;
+}
+.lb{
+  position:fixed;inset:0;z-index:70;background:rgba(15,23,42,.92);
+  display:grid;place-items:center;padding:1.5rem;opacity:0;pointer-events:none;
+}
+.lb.on{opacity:1;pointer-events:auto}
+.lb img{max-width:100%;max-height:90vh;border-radius:6px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">Lusvard<span>.</span></a>
+    <div class="nl">
+      <a href="#value">What It Brings</a>
+      <a href="#projects">Projects</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="cta" href="#contact">Get in Touch</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-card">
+      <div class="badge"><span class="dot"></span> Business Websites &amp; Shopify Storefronts</div>
+      <h1>I build websites <span>and Shopify stores</span> — including site-to-Shopify migrations.</h1>
+      <p>Whether you need a business website with booking and QR menus, a custom <strong>Shopify storefront</strong>, or want to <strong>turn your existing website into a Shopify store</strong> with custom Liquid sections, fast mobile UX, and clear pricing — I handle both end to end.</p>
+      <div class="btns">
+        <a class="btn" href="#projects">Browse Projects</a>
+        <a class="btn outline" href="#pricing">Compare Pricing</a>
+        <a class="btn ghost" href="#contact">Contact Me</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img src="Professional Corporate Portrait.png" alt="Lusvard Arakelyan" onerror="this.onerror=null;this.src='https://lusvard-a.github.io/Lusvard-Analyst/Professional%20Corporate%20Portrait.png'">
+    </div>
+  </div>
+</header>
+
+<section id="value">
+  <div class="wrap">
+    <div class="sh">
+      <div class="sh-copy">
+        <h2>What each brings to your business</h2>
+        <p>By default, both tracks sit side by side. Click a button to focus on <strong>Shopify Storefronts</strong>, <strong>Business Websites &amp; Migration</strong>, or view <strong>Both Side by Side</strong>.</p>
+      </div>
+      <div class="track-switch" data-role="track-switch">
+        <button class="tbtn active" type="button" data-track="both">Both Side by Side</button>
+        <button class="tbtn" type="button" data-track="shopify">Shopify Projects</button>
+        <button class="tbtn" type="button" data-track="web">Web &amp; Migration Projects</button>
+      </div>
+    </div>
+    <div id="valueContainer"></div>
+  </div>
+</section>
+
+<section id="projects" class="alt-band">
+  <div class="wrap">
+    <div class="sh">
+      <div class="sh-copy">
+        <h2>Projects &amp; walkthroughs</h2>
+        <p>Choose which projects to watch and inspect — click any card to open video walkthroughs or screenshot galleries.</p>
+      </div>
+      <div class="track-switch" data-role="track-switch">
+        <button class="tbtn active" type="button" data-track="both">Both Side by Side</button>
+        <button class="tbtn" type="button" data-track="shopify">Shopify Projects</button>
+        <button class="tbtn" type="button" data-track="web">Web &amp; Migration Projects</button>
+      </div>
+    </div>
+    <div id="projectsContainer"></div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="sh">
+      <div class="sh-copy">
+        <h2>Pricing &amp; packages</h2>
+        <p>Clear packages for Shopify stores, custom sections, business websites, and moving a website onto Shopify.</p>
+      </div>
+      <div class="track-switch" data-role="track-switch">
+        <button class="tbtn active" type="button" data-track="both">Both Side by Side</button>
+        <button class="tbtn" type="button" data-track="shopify">Shopify Pricing</button>
+        <button class="tbtn" type="button" data-track="web">Web &amp; Migration Pricing</button>
+      </div>
+    </div>
+    <div id="pricingContainer"></div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="fbox">
+      <div>
+        <h2>Let’s build what fits your business.</h2>
+        <p>Send over your current website link, store idea, or migration goals. I will help you choose between a business website, a Shopify store, or moving an existing site onto Shopify.</p>
+        <div class="btns">
+          <a class="btn" href="mailto:arakelyanlusvard@gmail.com">Email arakelyanlusvard@gmail.com</a>
+          <a class="btn outline" href="https://t.me/Lusvard_Arakelyan" target="_blank" rel="noopener">Telegram @Lusvard_Arakelyan</a>
+        </div>
+      </div>
+      <div class="flinks">
+        <a class="flink" href="https://t.me/Lusvard_Arakelyan" target="_blank" rel="noopener">
+          <span class="ic">TG</span>
+          <span>@Lusvard_Arakelyan<small>Telegram — direct &amp; quick replies</small></span>
+        </a>
+        <a class="flink" href="mailto:arakelyanlusvard@gmail.com">
+          <span class="ic">@</span>
+          <span>arakelyanlusvard@gmail.com<small>Email — project briefs &amp; website links</small></span>
+        </a>
+        <a class="flink" href="https://www.upwork.com/freelancers/~01661c751ca5ed8c4e" target="_blank" rel="noopener">
+          <span class="ic">UW</span>
+          <span>Upwork Profile<small>Milestone-backed freelance engagements</small></span>
+        </a>
+        <a class="flink" href="https://www.linkedin.com/in/lusvard/" target="_blank" rel="noopener">
+          <span class="ic">IN</span>
+          <span>LinkedIn<small>linkedin.com/in/lusvard</small></span>
+        </a>
+        <a class="flink" href="https://github.com/Lusvard-A" target="_blank" rel="noopener">
+          <span class="ic">GH</span>
+          <span>GitHub<small>github.com/Lusvard-A</small></span>
+        </a>
+      </div>
+    </div>
+    <div class="fbot">
+      <span>&copy; <span id="yr"></span> Lusvard Arakelyan</span>
+      <span>Websites · Shopify Storefronts · Website-to-Shopify Migrations</span>
+    </div>
+  </div>
+</footer>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mhTitle">
+  <div class="mod">
+    <button class="x" id="ovx" type="button" aria-label="Close modal">✕</button>
+    <div id="vh"></div>
+    <div class="mh" id="mh"></div>
+    <div class="shots" id="shots"></div>
+  </div>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Full size screenshot">
+  <button class="x" id="lbx" type="button" aria-label="Close image">✕</button>
+  <img id="lbimg" src="" alt="Screenshot preview">
+</div>
+
+<script>
+const S1110 = t => "Screenshot 2026-11-10 " + t + ".png";
+const S1204 = t => "Screenshot 2026-12-04 " + t + ".png";
+const S1205 = t => "Screenshot 2026-12-05 " + t + ".png";
+const S1112 = t => "Screenshot 2026-11-12 " + t + ".png";
+
+const SHOPIFY_DATA = {
+  key: "shopify",
+  tag: "Shopify Storefronts",
+  title: "Shopify Stores & Custom Liquid",
+  subtitle: "Built for selling products, converting traffic, and migrating an existing website into Shopify.",
+  benefits: [
+    {
+      h: "Website-to-Shopify Migration",
+      p: "Move your existing brand website or catalog onto Shopify while preserving your visual identity and improving checkout flow.",
+      fx: "Lets you sell directly with native cart, checkout, and inventory tools."
+    },
+    {
+      h: "Custom Liquid Sections",
+      p: "Tailored sections, size charts, sliders, and layouts that stay editable inside the Shopify theme editor.",
+      fx: "Gives your team control without breaking layout or responsiveness."
+    },
+    {
+      h: "Conversion & Mobile Speed",
+      p: "Clean product grids, sticky add-to-cart flows, and lightweight code tuned for mobile shoppers.",
+      fx: "Reduces drop-off on product and collection pages."
+    }
+  ],
+  categories: ["All", "Shopify Theme", "Landing Pages", "Product Page", "Collection Page", "Custom Liquid", "Content & Blog"],
+  projects: [
+    {
+      cat: "Shopify Theme",
+      title: "Home Page Build",
+      desc: "Custom Shopify homepage structure with hero banner, featured collections, brand story blocks, and footer.",
+      video: "home page.mp4",
+      cover: "home page.png",
+      imgs: ["home page.png", S1110("194240"), S1110("194424"), S1110("194541"), S1110("194750"), S1110("195011")]
+    },
+    {
+      cat: "Landing Pages",
+      title: "Campaign Landing Page",
+      desc: "Focused launch and campaign page engineered for clear hierarchy, benefit blocks, and conversion.",
+      video: "landing page.mp4",
+      cover: "landing page.png",
+      imgs: ["landing page.png", S1110("192107"), S1110("192729"), S1110("193052"), S1110("193903")]
+    },
+    {
+      cat: "Product Page",
+      title: "Product Detail Page",
+      desc: "Product page layout with variant selection, media showcase, and clear buying actions.",
+      video: "product.mp4",
+      cover: "products.png",
+      imgs: ["products.png", S1110("221556"), S1110("221639"), S1110("221746"), S1110("221842")]
+    },
+    {
+      cat: "Collection Page",
+      title: "Fabrics & Accessories Collections",
+      desc: "Collection layouts structured for browsing variants, filtering, and cross-selling related items.",
+      video: "fabrics.mp4",
+      cover: "fabrics.png",
+      imgs: ["fabrics.png", "accessories.png", S1110("220933"), S1110("221152"), S1110("220849")]
+    },
+    {
+      cat: "Custom Liquid",
+      title: "Custom Liquid Size Chart",
+      desc: "Hand-coded size guide section and modal experience tailored to apparel and fit guidance.",
+      video: "size chart.mp4",
+      cover: S1110("222231"),
+      imgs: [S1110("222231"), S1110("222314"), S1110("222345"), S1110("222406")]
+    },
+    {
+      cat: "Content & Blog",
+      title: "Care Guide & Editorial Content",
+      desc: "Structured care instructions and editorial templates that educate buyers and support SEO.",
+      video: "care guide.mp4",
+      cover: "care guide.png",
+      imgs: ["care guide.png", S1110("215855"), S1110("220134"), S1110("220555")]
+    }
+  ],
+  plans: [
+    {
+      lbl: "Store Setup",
+      name: "Simple Shopify Store",
+      amt: "$850 – $1,000",
+      hot: true,
+      items: [
+        "Theme setup tailored to your brand",
+        "Core pages, collections & navigation",
+        "Payments, shipping & tax setup",
+        "Mobile & speed check + handover"
+      ],
+      note: "Ideal for launching a store or migrating a site to Shopify."
+    },
+    {
+      lbl: "Add-Ons",
+      name: "Extra Pages & Liquid",
+      amt: "$100",
+      unit: "/ each",
+      hot: false,
+      items: [
+        "Custom Liquid sections & page templates",
+        "Size charts, sliders & interactive drawers",
+        "Multilingual content blocks"
+      ],
+      note: "Add standalone or combine with a store build."
+    },
+    {
+      lbl: "Custom Scope",
+      name: "Migration, Speed & CRO",
+      amt: "Fixed Quote",
+      hot: false,
+      items: [
+        "Existing website to Shopify migration",
+        "Speed cleanup & CRO improvements",
+        "App/script setup & ongoing tasks"
+      ],
+      note: "Scoped clearly upfront based on your current site."
+    }
+  ]
+};
+
+const WEB_DATA = {
+  key: "web",
+  tag: "Websites & Migration",
+  title: "Business Websites, Booking & Migration",
+  subtitle: "Fast, mobile-ready sites for service businesses — and clean transitions when you outgrow a static site into Shopify.",
+  benefits: [
+    {
+      h: "Booking & QR Menus",
+      p: "Clear service pages, online appointment flows, and instant QR menus built for phones and social links.",
+      fx: "Helps visitors book or view menus without friction."
+    },
+    {
+      h: "Smooth Path to Shopify",
+      p: "Start with a focused business site or move an existing website into a Shopify storefront when you add e-commerce.",
+      fx: "Protects your brand assets while unlocking checkout."
+    },
+    {
+      h: "Multilingual & Mobile-First",
+      p: "Layouts designed for quick loading on mobile screens with support for Armenian, Russian, and English.",
+      fx: "Meets local and international visitors where they browse."
+    }
+  ],
+  categories: ["All", "Beauty & Clinics", "Booking Flows", "Cafe & QR Menu", "Events"],
+  projects: [
+    {
+      cat: "Beauty & Clinics",
+      title: "Aesthetic & Salon Websites",
+      desc: "Showcases for studios, cosmetologists, and salons with treatment overviews, galleries, and mobile contact actions.",
+      cover: S1204("181405"),
+      imgs: [S1204("181405"), S1204("181514"), S1112("011541"), S1204("174026")]
+    },
+    {
+      cat: "Beauty & Clinics",
+      title: "Dental & Clinic Sites",
+      desc: "Clean layouts for dental practices and clinics presenting treatments, specialists, and appointment info.",
+      cover: S1204("182359"),
+      imgs: [S1204("182359"), S1204("183156"), S1204("224554")]
+    },
+    {
+      cat: "Booking Flows",
+      title: "Salon & Clinic Booking Pages",
+      desc: "Dedicated mobile booking experiences for selecting services, specialists, and visit times.",
+      cover: S1204("183811"),
+      imgs: [S1204("183811"), S1204("232837"), S1204("183720"), S1204("184909")]
+    },
+    {
+      cat: "Cafe & QR Menu",
+      title: "Cafe Site & Table QR Menu",
+      desc: "Cafe presentation paired with mobile-friendly menu views and table QR menu screens.",
+      cover: S1112("012006"),
+      imgs: [S1112("012006"), S1112("012055"), S1204("175005"), S1204("175012")]
+    },
+    {
+      cat: "Events",
+      title: "Events Planning Website",
+      desc: "Event planning showcase highlighting packages, past work gallery, and client inquiry paths.",
+      cover: S1205("014146"),
+      imgs: [S1205("014146"), S1205("014219"), S1205("014256"), S1205("014335")]
+    }
+  ],
+  plans: [
+    {
+      lbl: "Booking",
+      name: "Booking Setup",
+      amt: "50,000 AMD",
+      hot: false,
+      items: [
+        "Booking flow for appointments",
+        "Services & schedule structure",
+        "Mobile-ready layout"
+      ],
+      note: "Great for salons, clinics & specialists."
+    },
+    {
+      lbl: "One-Page Site",
+      name: "Business Website",
+      amt: "100,000 AMD",
+      hot: false,
+      items: [
+        "One-page business website",
+        "Services, gallery & map/contacts",
+        "Phone-first responsive build"
+      ],
+      note: "Clear overview of your business in one place."
+    },
+    {
+      lbl: "Full Package",
+      name: "Popup + QR Menu",
+      amt: "150,000 AMD",
+      hot: true,
+      items: [
+        "Everything in Business Website",
+        "Interactive popup windows",
+        "QR code menu / quick access"
+      ],
+      note: "Popular for cafes, studios & campaigns."
+    }
+  ]
+};
+
+let activeTrack = "both";
+const activeCat = { shopify: "All", web: "All" };
+
+function setTrack(track) {
+  activeTrack = track;
+  document.querySelectorAll(".track-switch .tbtn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.track === track);
+  });
+  renderAll();
+}
+
+function renderBenefitsPanel(data) {
+  return `
+    <div class="track-panel">
+      <div class="track-head">
+        <div>
+          <span class="track-tag">${data.tag}</span>
+          <h3>${data.title}</h3>
+          <p>${data.subtitle}</p>
+        </div>
+      </div>
+      <div class="mini-grid">
+        ${data.benefits.map(b => `
+          <div class="mini-card">
+            <h4>${b.h}</h4>
+            <p>${b.p}</p>
+            <div class="outcome"><span>Result:</span> ${b.fx}</div>
+          </div>
+        `).join("")}
+      </div>
+    </div>
+  `;
+}
+
+function renderProjectsPanel(data) {
+  const cat = activeCat[data.key];
+  const filtered = cat === "All" ? data.projects : data.projects.filter(p => p.cat === cat);
+  return `
+    <div class="track-panel">
+      <div class="track-head">
+        <div>
+          <span class="track-tag">${data.tag}</span>
+          <h3>${data.title}</h3>
+          <p>${data.subtitle}</p>
+        </div>
+      </div>
+      <div class="filters" data-track-filter="${data.key}">
+        ${data.categories.map(c => `
+          <button class="fbtn ${c === cat ? "active" : ""}" type="button" data-cat="${c}">${c}</button>
+        `).join("")}
+      </div>
+      <div class="pgrid">
+        ${filtered.map(p => {
+          const globalIdx = data.projects.indexOf(p);
+          const hasVideo = Boolean(p.video);
+          return `
+            <button class="pcard" type="button" data-track="${data.key}" data-idx="${globalIdx}">
+              <div class="browser-bar"><i></i><i></i><i></i><span>${p.cat}</span></div>
+              <div class="pthumb">
+                <img src="${p.cover}" alt="${p.title}" loading="lazy">
+                <span class="pplay"><span>${hasVideo ? "▶" : "🔍"}</span></span>
+              </div>
+              <div class="pbody">
+                <h4>${p.title}</h4>
+                <p>${p.desc}</p>
+                <div class="pmeta">
+                  <span>${hasVideo ? "Walkthrough + Shots" : "Screenshot Gallery"}</span>
+                  <span>${p.imgs.length} shots</span>
+                </div>
+              </div>
+            </button>
+          `;
+        }).join("")}
+      </div>
+    </div>
+  `;
+}
+
+function renderPricingPanel(data) {
+  return `
+    <div class="track-panel">
+      <div class="track-head">
+        <div>
+          <span class="track-tag">${data.tag}</span>
+          <h3>${data.title}</h3>
+          <p>${data.subtitle}</p>
+        </div>
+      </div>
+      <div class="pr-grid">
+        ${data.plans.map(pl => `
+          <div class="prc ${pl.hot ? "hot" : ""}">
+            <div class="lbl">${pl.lbl}</div>
+            <h4>${pl.name}</h4>
+            <div class="amt">${pl.amt}${pl.unit ? ` <small>${pl.unit}</small>` : ""}</div>
+            <ul>
+              ${pl.items.map(it => `<li>${it}</li>`).join("")}
+            </ul>
+            <p class="note">${pl.note}</p>
+          </div>
+        `).join("")}
+      </div>
+    </div>
+  `;
+}
+
+function renderAll() {
+  const vEl = document.getElementById("valueContainer");
+  const pEl = document.getElementById("projectsContainer");
+  const prEl = document.getElementById("pricingContainer");
+
+  if (activeTrack === "both") {
+    vEl.className = "side-by-side";
+    vEl.innerHTML = renderBenefitsPanel(SHOPIFY_DATA) + renderBenefitsPanel(WEB_DATA);
+
+    pEl.className = "side-by-side";
+    pEl.innerHTML = renderProjectsPanel(SHOPIFY_DATA) + renderProjectsPanel(WEB_DATA);
+
+    prEl.className = "side-by-side";
+    prEl.innerHTML = renderPricingPanel(SHOPIFY_DATA) + renderPricingPanel(WEB_DATA);
+  } else if (activeTrack === "shopify") {
+    vEl.className = "";
+    vEl.innerHTML = renderBenefitsPanel(SHOPIFY_DATA);
+
+    pEl.className = "";
+    pEl.innerHTML = renderProjectsPanel(SHOPIFY_DATA);
+
+    prEl.className = "";
+    prEl.innerHTML = renderPricingPanel(SHOPIFY_DATA);
+  } else {
+    vEl.className = "";
+    vEl.innerHTML = renderBenefitsPanel(WEB_DATA);
+
+    pEl.className = "";
+    pEl.innerHTML = renderProjectsPanel(WEB_DATA);
+
+    prEl.className = "";
+    prEl.innerHTML = renderPricingPanel(WEB_DATA);
+  }
+
+  bindInteractiveEvents();
+}
+
+const ov = document.getElementById("ov");
+const lb = document.getElementById("lb");
+
+function openProjectModal(trackKey, idx) {
+  const source = trackKey === "shopify" ? SHOPIFY_DATA : WEB_DATA;
+  const proj = source.projects[idx];
+  if (!proj) return;
+
+  document.getElementById("vh").innerHTML = proj.video
+    ? `<video src="${proj.video}" controls playsinline preload="metadata" poster="${proj.cover}"></video>`
+    : "";
+
+  document.getElementById("mh").innerHTML = `
+    <h3 id="mhTitle">${proj.title}</h3>
+    <p>${proj.desc}</p>
+  `;
+
+  document.getElementById("shots").innerHTML = `
+    <div class="sg">
+      ${proj.imgs.map(src => `<img src="${src}" alt="${proj.title}" loading="lazy">`).join("")}
+    </div>
+  `;
+
+  document.querySelectorAll("#shots .sg img").forEach(im => {
+    im.onclick = () => {
+      document.getElementById("lbimg").src = im.src;
+      lb.classList.add("on");
+    };
+  });
+
+  ov.classList.add("on");
+  document.body.classList.add("modal-open");
+}
+
+function closeOv() {
+  ov.classList.remove("on");
+  document.body.classList.remove("modal-open");
+  const vid = ov.querySelector("video");
+  if (vid) vid.pause();
+}
+
+function bindInteractiveEvents() {
+  document.querySelectorAll(".filters[data-track-filter] .fbtn").forEach(btn => {
+    btn.onclick = () => {
+      const tKey = btn.parentElement.dataset.trackFilter;
+      activeCat[tKey] = btn.dataset.cat;
+      renderAll();
+    };
+  });
+
+  document.querySelectorAll(".pcard[data-track]").forEach(card => {
+    card.onclick = () => {
+      openProjectModal(card.dataset.track, +card.dataset.idx);
+    };
+  });
+}
+
+document.querySelectorAll(".track-switch .tbtn").forEach(btn => {
+  btn.addEventListener("click", () => setTrack(btn.dataset.track));
+});
+
+document.getElementById("ovx").onclick = closeOv;
+ov.onclick = e => { if (e.target === ov) closeOv(); };
+document.getElementById("lbx").onclick = () => lb.classList.remove("on");
+lb.onclick = e => { if (e.target === lb) lb.classList.remove("on"); };
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    closeOv();
+    lb.classList.remove("on");
+  }
+});
+
+document.getElementById("yr").textContent = new Date().getFullYear();
+renderAll();
+</script>
+</body>
+</html>
+"""
+
+with open("combined-web-and-shopify-portfolio.html", "w", encoding="utf-8") as f:
+    f.write(combined_html)
+
+print("Successfully generated combined-web-and-shopify-portfolio.html")
