@@ -1,1 +1,1 @@
-# Shopify-Website-Development
+# Lusvard-Shopify-Specialist
