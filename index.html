@@ -267,6 +267,38 @@ section.alt-band{background:var(--tile);border-block:1px solid var(--line)}
   display:flex;justify-content:space-between;font-size:.77rem;color:var(--mut);font-weight:500;
 }
 
+/* SIMPLE COMPARISON GUIDE (SITE VS SHOPIFY) */
+.cmp-wrap{
+  background:var(--tile);border:1px solid var(--line);border-radius:14px;
+  padding:1.55rem;margin-bottom:1.85rem;
+  box-shadow:0 6px 20px rgba(15,23,42,.04);
+}
+.cmp-head{margin-bottom:1.15rem}
+.cmp-head h3{font-size:1.25rem;margin-bottom:.25rem;color:var(--fg)}
+.cmp-head p{margin:0;color:var(--mut);font-size:.89rem}
+.cmp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem}
+@media(max-width:780px){.cmp-grid{grid-template-columns:1fr}}
+.cmp-card{
+  background:var(--bg);border:1px solid var(--line);border-radius:11px;
+  padding:1.25rem 1.3rem;display:flex;flex-direction:column;gap:.65rem;
+  border-left:4px solid var(--teal);
+}
+.cmp-card.shp{border-left-color:var(--acc);background:linear-gradient(180deg,var(--acc-soft) 0%,var(--bg) 55%)}
+.cmp-top{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.cmp-num{
+  display:inline-flex;align-items:center;gap:.4rem;font-size:.73rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.05em;padding:.2rem .6rem;border-radius:999px;
+  background:var(--teal-soft);color:#0f766e;
+}
+.cmp-card.shp .cmp-num{background:var(--acc-soft);color:var(--acc)}
+.cmp-price{font-family:'Space Grotesk','Noto Sans Armenian',sans-serif;font-weight:700;font-size:1.08rem;color:var(--fg)}
+.cmp-card h4{font-size:1.08rem;color:var(--fg)}
+.cmp-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.52rem}
+.cmp-list li{font-size:.88rem;color:var(--mut);padding-left:1.15rem;position:relative;line-height:1.55}
+.cmp-list li::before{content:"•";position:absolute;left:0;color:var(--teal);font-weight:700;font-size:1.05rem;line-height:1.35}
+.cmp-card.shp .cmp-list li::before{color:var(--acc)}
+.cmp-list li strong{color:var(--fg)}
+
 /* PRICING CARDS */
 .pr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.1rem}
 .prc{
@@ -450,6 +482,32 @@ footer{padding:3.25rem 0 2rem;border-top:1px solid var(--line);background:linear
         <button class="tbtn" type="button" data-track="web" data-i18n="f_web_pkg">Web &amp; Migration</button>
       </div>
     </div>
+
+    <div class="cmp-wrap" aria-label="Website vs Shopify Store comparison">
+      <div class="cmp-head">
+        <h3 data-i18n="cmp_h">Which option fits you? Two main ways to launch</h3>
+        <p data-i18n="cmp_p">A quick side-by-side breakdown between a showcase catalog website and a full Shopify online store.</p>
+      </div>
+      <div class="cmp-grid">
+        <div class="cmp-card">
+          <div class="cmp-top">
+            <span class="cmp-num" data-i18n="cmp1_tag">Option 1 · Website / Catalog</span>
+            <span class="cmp-price" data-i18n="cmp1_price">100,000 – 150,000 AMD</span>
+          </div>
+          <h4 data-i18n="cmp1_title">Showcase Website / Product Catalog</h4>
+          <ul class="cmp-list" id="cmp1List"></ul>
+        </div>
+        <div class="cmp-card shp">
+          <div class="cmp-top">
+            <span class="cmp-num" data-i18n="cmp2_tag">Option 2 · Full E-Commerce</span>
+            <span class="cmp-price" data-i18n="cmp2_price">From 250,000 AMD</span>
+          </div>
+          <h4 data-i18n="cmp2_title">Full Shopify Online Store</h4>
+          <ul class="cmp-list" id="cmp2List"></ul>
+        </div>
+      </div>
+    </div>
+
     <div class="pr-grid" id="pricingGrid"></div>
   </div>
 </section>
@@ -535,6 +593,24 @@ const UI = {
     proj_p: "Click any project card to watch its walkthrough video or inspect full-size screenshots.",
     price_h: "Pricing & packages",
     price_p: "Transparent packages for Shopify storefronts, custom Liquid work, business websites, and moving a site onto Shopify.",
+    cmp_h: "Two main ways to launch: Website vs. Shopify Store",
+    cmp_p: "A simple comparison to help you choose the right format for your business.",
+    cmp1_tag: "Option 1 · Website / Catalog",
+    cmp1_price: "100,000 – 150,000 AMD",
+    cmp1_title: "Showcase Website / Product Catalog",
+    cmp1_items: [
+      "<strong>Best for:</strong> Presenting your products or jewelry cleanly by category, taking orders via direct message/inquiry form, or accepting payments via <strong>Link Pay</strong>.",
+      "<strong>No monthly subscription fees:</strong> You only pay a small annual fee for your domain name.",
+      "<strong>Delivery time:</strong> 5–7 business days."
+    ],
+    cmp2_tag: "Option 2 · Full E-Commerce",
+    cmp2_price: "From 250,000 AMD",
+    cmp2_title: "Full Shopify Online Store",
+    cmp2_items: [
+      "<strong>Best for:</strong> Active, automated online sales with a shopping cart, card payments, automatic shipping calculation, and inventory management.",
+      "<strong>Costs:</strong> Shopify monthly subscription (starting from <strong>~$29/month</strong>) + one-time build cost depending on catalog size.",
+      "<strong>Delivery time:</strong> 14+ business days, depending on store scope."
+    ],
     f_all: "All",
     f_shopify: "Shopify",
     f_web: "Web & Migration",
@@ -577,6 +653,24 @@ const UI = {
     proj_p: "Нажмите на любую карточку, чтобы посмотреть видеообзор или открыть скриншоты в полном размере.",
     price_h: "Цены и пакеты",
     price_p: "Прозрачные пакеты на запуск Shopify-магазина, доработку Liquid, бизнес-сайты и перенос сайта на Shopify.",
+    cmp_h: "Два основных варианта запуска: Сайт или Shopify",
+    cmp_p: "Простое сравнение, чтобы выбрать формат, который подходит именно вашему бизнесу.",
+    cmp1_tag: "Вариант 1 · Сайт / Каталог",
+    cmp1_price: "100,000 – 150,000 драм",
+    cmp1_title: "Представительский сайт / Каталог",
+    cmp1_items: [
+      "<strong>Подходит, если:</strong> Нужно красиво представить товары или украшения по категориям, принимать заказы через сообщения/заявку или оплату через <strong>Link Pay</strong>.",
+      "<strong>Без ежемесячной подписки:</strong> Вы оплачиваете только символическую годовую стоимость домена.",
+      "<strong>Срок разработки:</strong> 5–7 рабочих дней."
+    ],
+    cmp2_tag: "Вариант 2 · Полноценный магазин",
+    cmp2_price: "От 250,000 драм",
+    cmp2_title: "Полноценный онлайн-магазин на Shopify",
+    cmp2_items: [
+      "<strong>Подходит, если:</strong> Нужны активные автоматизированные продажи с корзиной, оплатой картой, авторасчетом доставки и управлением складом.",
+      "<strong>Стоимость:</strong> Ежемесячная подписка Shopify (от <strong>~$29/мес.</strong>) + стоимость разработки в зависимости от объема ассортимента.",
+      "<strong>Срок разработки:</strong> от 14 рабочих дней в зависимости от объема сайта."
+    ],
     f_all: "Все",
     f_shopify: "Shopify",
     f_web: "Сайты и перенос",
@@ -619,6 +713,24 @@ const UI = {
     proj_p: "Սեղմեք ցանկացած քարտի վրա՝ դիտելու տեսանյութը կամ ամբողջական էկրանակադրերը։",
     price_h: "Գներ և փաթեթներ",
     price_p: "Հստակ փաթեթներ Shopify խանութների, Liquid լուծումների, բիզնես կայքերի և Shopify տեղափոխման համար։",
+    cmp_h: "Երկու հիմնական տարբերակ՝ Կայք / Կատալոգ, թե՞ Shopify խանութ",
+    cmp_p: "Պարզ համեմատություն, որը կօգնի ընտրել ձեր բիզնեսին համապատասխան տարբերակը։",
+    cmp1_tag: "Տարբերակ 1 · Կայք / Կատալոգ",
+    cmp1_price: "100,000 – 150,000 դրամ",
+    cmp1_title: "Ներկայացուցչական կայք / Կատալոգ",
+    cmp1_items: [
+      "<strong>Հարմար է, եթե՝</strong> ցանկանում եք ապրանքները կամ զարդերը գեղեցիկ և դասավորված ներկայացնել ըստ բաժինների, ընդունել պատվերներ հաղորդագրության/հայտի միջոցով կամ վճարում ստանալ <strong>Link Pay</strong>-ով։",
+      "<strong>Չունի ամսական բաժանորդագրության վճարներ՝</strong> վճարում եք միայն դոմենի տարեկան սիմվոլիկ գումարը։",
+      "<strong>Պատրաստման ժամկետը՝</strong> 5–7 աշխատանքային օր։"
+    ],
+    cmp2_tag: "Տարբերակ 2 · Ամբողջական խանութ",
+    cmp2_price: "Սկսած 250,000 դրամից",
+    cmp2_title: "Ամբողջական Shopify օնլայն խանութ",
+    cmp2_items: [
+      "<strong>Հարմար է, եթե՝</strong> ուզում եք ակտիվ ավտոմատացված վաճառքներ՝ զամբյուղով, քարտային վճարումներով, առաքման ավտոմատ հաշվարկով և պահեստի կառավարմամբ։",
+      "<strong>Արժեքը՝</strong> գործում է Shopify-ի ամսական բաժանորդագրությունը (սկսած <strong>~$29/ամսական</strong>) + պատրաստման արժեքը՝ կախված տեսականու ծավալից։",
+      "<strong>Պատրաստման ժամկետը՝</strong> 14 աշխատանքային օր և ավել, կախված կայքի ծավալից։"
+    ],
     f_all: "Բոլորը",
     f_shopify: "Shopify",
     f_web: "Կայքեր և տեղափոխում",
@@ -896,18 +1008,18 @@ const PLANS = [
     track: "shopify",
     badge: { en: "Shopify", ru: "Shopify", hy: "Shopify" },
     lbl: { en: "Store Setup", ru: "Запуск магазина", hy: "Խանութի գործարկում" },
-    name: { en: "Simple Shopify Store", ru: "Базовый магазин Shopify", hy: "Պարզ Shopify խանութ" },
-    amt: { en: "$850 – $1,000", ru: "$850 – $1,000", hy: "$850 – $1,000" },
+    name: { en: "Full Shopify Store", ru: "Полноценный магазин Shopify", hy: "Ամբողջական Shopify խանութ" },
+    amt: { en: "From 250,000 AMD", ru: "От 250,000 AMD", hy: "Սկսած 250,000 AMD" },
     hot: true,
     items: {
-      en: ["Theme setup tailored to your brand", "Core pages, collections & navigation", "Payments, shipping & tax setup", "Mobile & speed check + handover"],
-      ru: ["Настройка темы под стиль вашего бренда", "Основные страницы, коллекции и навигация", "Подключение оплаты, доставки и налогов", "Проверка скорости и мобильной версии"],
-      hy: ["Թեմայի կարգավորում ձեր բրենդին համապատասխան", "Հիմնական էջեր, հավաքածուներ և նավիգացիա", "Վճարումների, առաքման և հարկերի կարգավորում", "Մոբայլ և արագության ստուգում + հանձնում"]
+      en: ["Cart, card payments & auto shipping", "Inventory management & product setup", "Theme tailored to your brand + mobile UX", "Shopify subscription from ~$29/mo · 14+ business days"],
+      ru: ["Корзина, оплата картой и авторасчет доставки", "Управление складом и настройка товаров", "Дизайн под ваш бренд + мобильная версия", "Подписка Shopify от ~$29/мес · от 14 рабочих дней"],
+      hy: ["Զամբյուղ, քարտային վճարումներ և առաքման հաշվարկ", "Պահեստի կառավարում և ապրանքների կարգավորում", "Թեմայի հարմարեցում ձեր բրենդին + մոբայլ UX", "Shopify բաժանորդագրություն ~$29/ամս · 14+ աշխ. օր"]
     },
     note: {
-      en: "Ideal for launching a store or migrating a site to Shopify.",
-      ru: "Оптимально для запуска магазина или переноса сайта на Shopify.",
-      hy: "Իդեալական է խանութ գործարկելու կամ կայքը Shopify տեղափոխելու համար։"
+      en: "Final build cost depends on catalog size and store scope.",
+      ru: "Итоговая стоимость зависит от объема ассортимента.",
+      hy: "Պատրաստման վերջնական արժեքը կախված է տեսականու ծավալից։"
     }
   },
   {
@@ -968,37 +1080,37 @@ const PLANS = [
   {
     track: "web",
     badge: { en: "Websites", ru: "Сайты", hy: "Կայքեր" },
-    lbl: { en: "One-Page Site", ru: "Одностраничник", hy: "Մեկ էջանոց կայք" },
-    name: { en: "Business Website", ru: "Сайт для бизнеса", hy: "Բիզնես կայք" },
+    lbl: { en: "Website / Catalog", ru: "Сайт / Каталог", hy: "Կայք / Կատալոգ" },
+    name: { en: "Showcase Website / Catalog", ru: "Представительский сайт / Каталог", hy: "Ներկայացուցչական կայք / Կատալոգ" },
     amt: { en: "100,000 AMD", ru: "100,000 AMD", hy: "100,000 AMD" },
     hot: false,
     items: {
-      en: ["One-page business website", "Services, gallery & map/contacts", "Phone-first responsive build"],
-      ru: ["Одностраничный сайт компании", "Услуги, галерея, карта и контакты", "Быстрая адаптивная верстка"],
-      hy: ["Մեկ էջանոց բիզնես կայք", "Ծառայություններ, պատկերասրահ, քարտեզ և կոնտակտներ", "Արագ մոբայլ-առաջին կառուցվածք"]
+      en: ["Clean product/service catalog by category", "Orders via message/form or Link Pay", "No monthly subscription · 5–7 business days"],
+      ru: ["Каталог товаров и услуг по категориям", "Заказы через заявку/сообщения или Link Pay", "Без ежемесячной подписки · 5–7 рабочих дней"],
+      hy: ["Դասավորված կատալոգ ըստ բաժինների", "Պատվերներ հաղորդագրությամբ կամ Link Pay-ով", "Առանց ամսական վճարի · 5–7 աշխատանքային օր"]
     },
     note: {
-      en: "Clear overview of your business in one place.",
-      ru: "Вся ключевая информация о бизнесе на одной странице.",
-      hy: "Ձեր բիզնեսի ամբողջական ներկայացում մեկ էջում։"
+      en: "Only a small annual fee for your domain name.",
+      ru: "Только символическая годовая оплата домена.",
+      hy: "Վճարում եք միայն դոմենի տարեկան սիմվոլիկ գումարը։"
     }
   },
   {
     track: "web",
     badge: { en: "Websites", ru: "Сайты", hy: "Կայքեր" },
-    lbl: { en: "Full Package", ru: "Полный пакет", hy: "Ամբողջական փաթեթ" },
-    name: { en: "Popup + QR Menu", ru: "Попапы + QR-меню", hy: "Popup + QR մենյու" },
+    lbl: { en: "Full Catalog + QR", ru: "Каталог + QR", hy: "Կատալոգ + QR" },
+    name: { en: "Catalog + Popup & QR Menu", ru: "Каталог + Попапы и QR-меню", hy: "Կատալոգ + Popup և QR մենյու" },
     amt: { en: "150,000 AMD", ru: "150,000 AMD", hy: "150,000 AMD" },
     hot: true,
     items: {
-      en: ["Everything in Business Website", "Interactive popup windows", "QR code menu / quick access"],
-      ru: ["Все из пакета «Сайт для бизнеса»", "Интерактивные всплывающие окна", "QR-меню и быстрый доступ"],
-      hy: ["Ամեն ինչ «Բիզնես կայք» փաթեթից", "Ինտերակտիվ popup պատուհաններ", "QR կոդով մենյու / արագ հասանելիություն"]
+      en: ["Everything in Showcase Website / Catalog", "Interactive product popups & Link Pay", "QR code menu / quick access · 5–7 days"],
+      ru: ["Все из «Представительского сайта / Каталога»", "Интерактивные карточки-попапы и Link Pay", "QR-меню и быстрый доступ · 5–7 рабочих дней"],
+      hy: ["Ամեն ինչ «Ներկայացուցչական կայք» փաթեթից", "Ինտերակտիվ popup պատուհաններ և Link Pay", "QR կոդով մենյու / արագ հասանելիություն · 5–7 օր"]
     },
     note: {
-      en: "Popular for cafes, studios & campaigns.",
-      ru: "Популярный выбор для кафе, студий и акций.",
-      hy: "Պահանջված տարբերակ սրճարանների, ստուդիաների և ակցիաների համար։"
+      en: "Zero monthly platform fees — pay only annual domain.",
+      ru: "Без ежемесячной подписки — только годовой домен.",
+      hy: "Չունի ամսական վճարներ՝ միայն դոմենի տարեկան գումարը։"
     }
   }
 ];
@@ -1033,6 +1145,11 @@ function setTrack(track) {
     btn.classList.toggle("active", btn.dataset.track === track);
   });
   renderAll();
+}
+
+function renderComparison() {
+  document.getElementById("cmp1List").innerHTML = t("cmp1_items").map(item => `<li>${item}</li>`).join("");
+  document.getElementById("cmp2List").innerHTML = t("cmp2_items").map(item => `<li>${item}</li>`).join("");
 }
 
 function renderBenefits() {
@@ -1121,6 +1238,7 @@ function renderPricing() {
 function renderAll() {
   renderBenefits();
   renderProjects();
+  renderComparison();
   renderPricing();
 }
 
